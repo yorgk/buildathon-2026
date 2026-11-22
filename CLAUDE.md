@@ -44,6 +44,21 @@ slides or polish. Every hour goes into raising the hidden-test score.
 9. **Never let the solution crash on a case.** Wrap per-case prediction; on any exception, return
    the most common label. A crash usually scores as wrong (or worse, fails the whole submission).
 10. **Final submission by 11:00 a.m. Sunday.** No risky changes after 10:00 a.m.
+11. **Approach selection is measured, never estimated.** By hour 4, prototype at least 3 different
+    approaches (one must be the most ambitious a strong team would build), timeboxed 2 h each, and
+    pick on local scores. Log why the losers lost, in numbers. (Buildathon 2026: in-container test
+    execution was rejected on a paper estimate; it is what the winners built.)
+12. **Prefer correct-by-construction over correct-by-enumeration.** If safety comes from listing
+    cases, assume the hidden set has a case you did not list.
+13. **Gap to #1 on the live board is the primary metric.** Ceiling checkpoints at hours 12 and 24:
+    if the gap is not closing, revisit the approach, not the tuning.
+14. **Fresh-eyes reviewer agents (3 different lenses) run on every candidate from v1**, not only at the end.
+15. **Never call a version "final", "airtight" or "best possible".** Report cases tested, misses,
+    the hole-discovery rate in the latest review, and the remaining risk.
+16. **Hold out validation by generator:** mutants written by an agent that has not seen the solution
+    stand in for "new kinds" in the hidden set.
+
+Full post-mortem: `LESSONS.md` in yorgk/buildathon-hq.
 
 ## When an LLM is used
 
