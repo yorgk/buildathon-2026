@@ -39,8 +39,10 @@ slides or polish. Every hour goes into raising the hidden-test score.
 6. **Log every run** in `RUNS.md`: time, change, local val score, official score, rank.
 7. **Error analysis drives the next change.** Read the misses on the *train* split
    (`harness/run.py --split train --show-misses`), group them, fix the biggest group.
-8. **Determinism before the deadline:** pin the model name, temperature 0, fixed seeds, cache LLM
-   calls to disk so reruns are free and identical.
+8. **Determinism before the deadline:** pin the exact model ID and effort level, fixed seeds, and
+   cache LLM calls to disk so reruns are free and identical. Do NOT send `temperature`/`top_p`/`top_k`:
+   the newest Claude models reject them with a 400 (and every model does under API version 2026-10-21).
+   A failed model call is counted and printed, never silently swallowed.
 9. **Never let the solution crash on a case.** Wrap per-case prediction; on any exception, return
    the most common label. A crash usually scores as wrong (or worse, fails the whole submission).
 10. **Final submission by 11:00 a.m. Sunday.** No risky changes after 10:00 a.m.
@@ -68,7 +70,11 @@ Full post-mortem: `LESSONS.md` in yorgk/buildathon-hq.
 - Put cheap deterministic rules **before** the model for cases they decide with certainty.
 - Keep the prompt and any few-shot examples in one place (`solution/predict.py`) so changes are
   easy to diff and log.
-- Watch cost and rate limits: cache responses in `.cache/` keyed by a hash of (model, prompt).
+- Watch cost and rate limits: cache responses in `.cache/` keyed by a hash of (model, system, messages,
+  schema, effort). Exact-match cache only, never a semantic cache.
+- Structured output via the Anthropic SDK (`client.messages.parse()` with a Pydantic `Literal` label);
+  assistant prefill and forced `tool_choice` return 400 on the newest models.
+- Tool research and adoption plan: `reports/Open source AI competition setup.md`.
 
 ## Housekeeping
 
