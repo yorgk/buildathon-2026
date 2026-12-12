@@ -59,6 +59,19 @@ slides or polish. Every hour goes into raising the hidden-test score.
     the hole-discovery rate in the latest review, and the remaining risk.
 16. **Hold out validation by generator:** mutants written by an agent that has not seen the solution
     stand in for "new kinds" in the hidden set.
+17. **Classify each track at kickoff: absolute or relative scoring.** Absolute = your score does not
+    depend on other entries (seconds, checks passed). Relative = scored against the field (matchups,
+    placement points). For relative tracks, model the field first (assume most entrants submitted an
+    AI's default answer) and optimize against that model.
+18. **AI defaults are the median.** Ask the AI for the obvious approach, assume most of the field is
+    building it, and look for what they are not doing. The same bias hits generated test cases: build
+    validation cases mechanically (operators over every construct, random sampling) as well as with AI,
+    and check which kinds are missing.
+19. **Keep a decision only if it wins on every validation generator.** Disagreement between generators
+    is a warning sign, not noise to average away.
+20. **Re-estimate points per hour for each open line of work at every checkpoint**, and put the next
+    hours where the marginal gain is highest (Buildathon 2026: the last 12 h went to miss-hunting
+    while speed was the bigger lever).
 
 Full post-mortem: `LESSONS.md` in yorgk/buildathon-hq.
 
